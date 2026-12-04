@@ -1,20 +1,29 @@
 //#include <Elegoo_GFX.h>    // Core graphics library
 //#include <Elegoo_TFTLCD.h> // Hardware-specific library
 #include <TouchScreen.h>
-
-
-
-
-
-
-
-
-
-
+#include <Adafruit_GFX.h>
+#include <XPT2046_Touchscreen.h>
+Adafruit_GFX_Button buttons[6];
+char button_labels[6][2] = {"1", "2", "3", "4", "5", "6"};
+char password[7] = "123456";
+char input_password[7] = "";
+bool password_correct = False;
 
 void setup() {
-  // put your setup code here, to run once:
-
+  Serial.begin(115200)
+  for (int i = 0; i < 6; i++) {
+    int col = i % 3;
+    int row = i / 3;
+    int x = 60 + (col * 80);  // Example X position
+    int y = 100 + (row * 80);
+    buttons[i].initButton(&tft, x, y, 58, 58, ILI9341_WHITE, TFT_PINK, ILI9341_WHITE, button_labels[i], 2);
+    buttons[i].drawButton();
+  }
+}
+void loop()[
+  if (touchscreen.tirqTouched() && touchscreen.touched()) {
+    TS_Point p = touchscreen.getPoint();
+]
   //Making buttons
 
   //Elegoo_GFX_Btoon buttons[6];
